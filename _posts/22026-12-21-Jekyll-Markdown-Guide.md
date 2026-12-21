@@ -1,223 +1,284 @@
 ---
 layout: post
-title: "Jekyll 博客 Markdown 排版与富文本写作指南"
-date: 2026-12-21
-excerpt: "在 Jekyll 静态博客中如何使用 Markdown、Liquid 标签与 HTML 完成排版、颜色设置、链接与图片插入。"
-tags:
-  - Jekyll
-  - Markdown
-  - 博客教程
+title: "Jekyll 博客写作指南：排版、链接、图片与 Liquid 转义"
+date: 2024-01-15 10:00:00 +0800
+categories: [写作]
+tags: [jekyll, markdown, 教程, liquid]
 ---
 
-这是一篇可以直接在 Jekyll 博客中显示的写作指南。内容涵盖标题排版、列表、表格、文字颜色、站内与站外链接、图片插入以及 Liquid 代码转义。
+> 本文是一份可直接复制使用的写作速查表，按 Jekyll 默认的 Kramdown + GFM 配置验证。
+> 放进 `_posts` 后即可看到效果，也可以当作日常写作的参考卡片。
 
-## 一、基础排版
+## 一、标题排版
 
-### 1. 标题
-正文一般从二级标题 `##` 开始使用，避免与文章主标题冲突。
+文章标题由 `_layouts/post.html` 中的 `<h1>` 输出，正文里**不要再用 `#`**，否则页面会出现两个 H1，不利于 SEO 和无障碍阅读。正文从 `##` 开始：
 
 ```markdown
 ## 二级标题
 ### 三级标题
 #### 四级标题
+##### 五级标题
+###### 六级标题
 ```
 
-### 2. 文本强调
-支持 **加粗**、*斜体*、~~删除线~~ 以及行内代码 `mods`。
+建议：
+
+- 一篇文中 `##` 不超过 6 个，作为主要章节；
+- `###` 用于章节内小节；
+- 再往下通常说明结构过深，考虑拆分成多篇文章。
+
+## 二、列表
+
+### 无序列表
 
 ```markdown
-**加粗**、*斜体*、~~删除线~~、`行内代码`
+- 第一项
+- 第二项
+  - 嵌套项（缩进 2 空格）
+  - 嵌套项
+    - 第三层（缩进 4 空格）
 ```
 
-### 3. 引用提示
-> **提示：** 修改配置或安装模组后，建议重启游戏进行验证。
->
-> **注意：** 不同加载器版本之间不要混用模组文件。
+### 有序列表
 
 ```markdown
-> **提示：** 修改配置或安装模组后，建议重启游戏进行验证。
+1. 第一步
+2. 第二步
+   1. 子步骤（缩进 3 空格）
+   2. 子步骤
+3. 第三步
 ```
 
-### 4. 列表
-无序列表：
+> 有序列表嵌套建议用 3 个空格，无序列表用 2 个空格，这是 GFM 的惯例。
 
-- Grass Drops Everything
-- xCraft: Drop, XP & Furnace Multiplier
-  - 支持掉落倍率
-  - 支持经验倍率
-
-有序列表：
-
-1. 安装对应版本的 NeoForge
-2. 将模组放入 `mods` 文件夹
-3. 启动游戏检查加载结果
-
-### 5. 表格
-| 模组名称 | 核心功能 | 是否可配置 |
-| :--- | :--- | :---: |
-| Grass Drops Everything | 破坏草方块掉落随机物品 | 是 |
-| xCraft | 掉落物、经验与熔炉倍率 | 是 |
-
-## 二、文字颜色与高亮
-
-### 1. 内联样式
-这种方式无需额外修改 CSS，直接在文章中生效：
-
-普通文字，
-<span style="color: #e74c3c; font-weight: bold;">红色加粗警告</span>、
-<span style="color: #2ecc71;">绿色成功提示</span>、
-<span style="color: #3498db;">蓝色说明文字</span>，
-以及
-<span style="background-color: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px;">黄底标签</span>。
-
-写法示例：
-
-```html
-<span style="color: #e74c3c; font-weight: bold;">红色加粗警告</span>
-<span style="background-color: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px;">黄底标签</span>
-```
-
-### 2. 使用 Kramdown 块属性
-这是一段带有蓝灰色样式的整段文字。
-{: style="color: #3498db; font-size: 0.95em;" }
-
-写法示例：
+### 任务列表（GFM）
 
 ```markdown
-这是一段带有蓝灰色样式的整段文字。
-{: style="color: #3498db; font-size: 0.95em;" }
+- [ ] 待办事项
+- [x] 已完成事项
 ```
 
-### 3. CSS 类方式（可选）
-如果希望统一管理颜色，可以在样式文件中定义类，再在文章中使用 `<span class="...">` 调用。适合长期维护，但首次使用前需要添加 CSS。
-
-## 三、添加链接
-
-### 1. 外部链接
-[NeoForge 官网](https://neoforged.net/)
-
-新窗口打开示例：
-[前往示例网站](https://example.com/){:target="_blank" rel="noopener"}
-
-写法示例：
+### 定义列表（Kramdown 扩展）
 
 ```markdown
-[NeoForge 官网](https://neoforged.net/)
-[前往示例网站](https://example.com/){:target="_blank" rel="noopener"}
+Jekyll
+: 一个静态网站生成器。
+
+Liquid
+: Jekyll 使用的模板语言。
 ```
 
-### 2. 站内文章链接
-推荐使用 Jekyll 的 `{% raw %}{% link %}{% endraw %}` 标签，指向文件真实路径：
+## 三、表格
 
-- [静态博客技术栈]({% link _posts/2026-10-18-static-blog-stack.md %})
-- [我是如何写文章的]({% link _posts/2026-10-21-how-i-write.md %})
-- [Minecraft 模组推荐]({% link _posts/2026-12-21-Minecraft-Java-mod.md %})
-- [关于本站]({% link about.md %})
+GFM 表格用 `|` 分隔，第二行用 `:` 控制对齐：
 
-写法示例：
+```markdown
+| 语法 | 效果 | 对齐方式 |
+|:---|:---:|---:|
+| `**粗体**` | **粗体** | 左对齐 |
+| `*斜体*` | *斜体* | 居中 |
+| `~~删除线~~` | ~~删除线~~ | 右对齐 |
+```
 
-```liquid
+效果：
+
+| 语法 | 效果 | 对齐方式 |
+|:---|:---:|---:|
+| `**粗体**` | **粗体** | 左对齐 |
+| `*斜体*` | *斜体* | 居中 |
+| `~~删除线~~` | ~~删除线~~ | 右对齐 |
+
+注意：
+
+- 表格前后各留一个空行；
+- 单元格内不能直接换行，需要换行时用 `<br>`；
+- 单元格内的 `|` 要写成 `\|`。
+
+## 四、文字颜色与样式
+
+Markdown 本身没有颜色语法，Jekyll 下有三种常用方式。
+
+### 1. 行内 HTML（最通用）
+
+```markdown
+这是 <span style="color:#e74c3c;">红色文字</span>，
+这是 <span style="background:#fff3cd;">黄色高亮背景</span>。
+```
+
+效果：这是 <span style="color:#e74c3c;">红色文字</span>，这是 <span style="background:#fff3cd;">黄色高亮背景</span>。
+
+### 2. Kramdown 的 IAL（给整段加样式）
+
+```markdown
+这是一整段红色文字。
+{: style="color:#e74c3c;"}
+```
+
+> IAL 必须紧跟在段落下一行，中间**不能有空行**。
+
+### 3. 高亮标记
+
+```markdown
+==这段文字会被高亮==
+```
+
+效果：==这段文字会被高亮==
+
+### 4. 推荐：用 CSS class
+
+在 `assets/css/main.css` 中定义：
+
+```css
+.text-danger { color: #e74c3c; }
+.text-muted  { color: #6c757d; }
+```
+
+正文写：
+
+```markdown
+这是<span class="text-danger">危险提示</span>。
+```
+
+这样样式和内容分离，主题换色时不用改文章。
+
+## 五、链接
+
+### 站外链接
+
+```markdown
+[Jekyll 官网](https://jekyllrb.com){:target="_blank" rel="noopener noreferrer"}
+```
+
+`{:target="_blank"}` 是 Kramdown 的 IAL，给 `<a>` 加上新窗口打开属性。
+
+### 站内链接：文章之间
+
+使用 `post_url`，参数是 `_posts` 下的文件名（**不含 `.md`，必须带日期前缀**）：
+
+```
+{% raw %}[写作指南]({% post_url 2024-01-01-hello-world %}){% endraw %}
+```
+
+### 站内链接：页面与静态资源
+
+使用 `relative_url` 过滤器，自动拼接 `baseurl`：
+
+```
+{% raw %}[关于页]({{ '/about/' | relative_url }}){% endraw %}
+```
+
+```
+{% raw %}[下载 PDF]({{ '/assets/files/guide.pdf' | relative_url }}){% endraw %}
+```
+
+### 锚点链接
+
+```markdown
+[跳到「表格」章节](#三表格)
+```
+
+> 中文标题生成的锚点通常是小写、空格转 `-`、去掉标点。不确定时可在浏览器里右键标题「复制链接地址」查看。
+
+## 六、图片插入
+
+### 基础写法
+
+```markdown
+![替代文本](/assets/img/demo.png)
+```
+
+### 带 `baseurl` 的推荐写法
+
+```
+{% raw %}![替代文本]({{ '/assets/img/demo.png' | relative_url }}){% endraw %}
+```
+
+`alt` 文本一定要写，既是无障碍要求，也是图片加载失败时的兜底说明。
+
+### 加样式与懒加载
+
+```markdown
+![替代文本](/assets/img/demo.png){: .img-fluid loading="lazy"}
+```
+
+### 带图注的 figure
+
+```
 {% raw %}
-[静态博客技术栈]({% link _posts/2026-10-18-static-blog-stack.md %})
-[关于本站]({% link about.md %})
-{% endraw %}
-```
-
-### 3. 页内锚点
-跳转到本文的图片章节：[查看图片写法](#四插入图片)
-
-自定义锚点示例：
-
-### 自定义锚点标题 {#custom-anchor}
-
-跳转到自定义锚点：[点击跳转](#custom-anchor)
-
-写法示例：
-
-```markdown
-[查看图片写法](#四插入图片)
-
-### 自定义锚点标题 {#custom-anchor}
-[点击跳转](#custom-anchor)
-```
-
-## 四、插入图片
-
-图片建议统一放在 `assets/images/` 目录下。以下示例使用占位路径，实际发布时替换为真实文件名即可。
-
-### 1. 标准 Markdown 图片
-
-![Minecraft 模组效果截图]({{ site.baseurl }}/assets/images/minecraft-demo.png)
-
-写法示例：
-
-```liquid
-{% raw %}
-![Minecraft 模组效果截图]({{ site.baseurl }}/assets/images/minecraft-demo.png)
-{% endraw %}
-```
-
-### 2. 控制宽度并居中
-
-<p align="center">
-  <img src="{{ site.baseurl }}/assets/images/minecraft-demo.png" alt="Minecraft 模组效果截图" width="600">
-</p>
-
-写法示例：
-
-```html
-{% raw %}
-<p align="center">
-  <img src="{{ site.baseurl }}/assets/images/minecraft-demo.png" alt="Minecraft 模组效果截图" width="600">
-</p>
-{% endraw %}
-```
-
-### 3. 带图注的图片
-
-<figure style="text-align: center;">
-  <img src="{{ site.baseurl }}/assets/images/minecraft-demo.png" alt="Minecraft 模组效果截图" width="600">
-  <figcaption style="color: #666; font-size: 0.9em; margin-top: 6px;">图 1：模组运行效果示意</figcaption>
+<figure>
+  <img src="{{ '/assets/img/demo.png' | relative_url }}"
+       alt="替代文本" loading="lazy">
+  <figcaption>图 1：示例图注</figcaption>
 </figure>
-
-### 4. 点击图片查看原图
-
-[![点击查看原图]({{ site.baseurl }}/assets/images/minecraft-demo.png)]({{ site.baseurl }}/assets/images/minecraft-demo.png){:target="_blank"}
-
-## 五、代码块与 Liquid 转义
-
-### 1. 普通代码块
-```toml
-[general]
-dropMultiplier = 2.0
-xpMultiplier = 1.5
-furnaceSpeedMultiplier = 3.0
-```
-
-### 2. 在文章中展示 Liquid 原始语法
-若要在页面上直接显示双大括号或百分号标签本身，需要用 `raw` 包裹：
-
-{% raw %}
-变量示例：`{{ site.baseurl }}`
-
-标签示例：`{% link about.md %}`
-{% endraw %}
-
-写法示例：
-
-```liquid
-{% raw %}
-{% raw %}
-变量示例：{{ site.baseurl }}
-标签示例：{% link about.md %}
-{% endraw %}
 {% endraw %}
 ```
 
-## 六、速查总结
+### 图片存放建议
 
-- 基础排版使用标准 Markdown。
-- 站内链接优先使用 `link` 标签，避免路径变更后失效。
-- 图片统一放入 `assets/images/`，路径前加 `{{ site.baseurl }}`。
-- 文字颜色可用 `<span style="color:...">` 或自定义 CSS 类。
-- 涉及 Liquid 原始代码展示时，务必使用 `raw` 包裹，防止被 Jekyll 解析。
+- 文章配图放 `assets/img/posts/YYYY-MM-DD-slug/`；
+- 文件名用英文小写和连字符；
+- 压缩后再提交，避免仓库膨胀。
+
+## 七、Liquid 代码转义
+
+这是 Jekyll 写作最容易踩的坑。
+
+### 为什么会出问题
+
+Jekyll 的渲染顺序是：**先执行 Liquid，再交给 Markdown 转换**。也就是说，即使你把 `{{ "{{ page.title }}" }}` 写进 Markdown 代码块或行内代码里，Liquid 仍然会先把它替换成真实内容，轻则显示空白，重则因为变量不存在而报错。
+
+### 方法一：用 raw 包裹（推荐）
+
+在需要原样输出的代码块前后，各加一行 `{{ "{% raw %}" }}` 和 `{{ "{% endraw %}" }}`：
+
+```
+{% raw %}
+{{ page.title }}
+{% endraw %}
+```
+
+这样写之后，`{{ "{{ page.title }}" }}` 会原样显示在页面上，而不会被替换成文章标题。
+
+### 方法二：用 Liquid 字符串输出括号
+
+如果只想在正文里显示一对大括号：
+
+```
+{% raw %}想输出 `{{`，写 `{{ "{{" }}`；想输出 `}}`，写 `{{ "}}" }}`。{% endraw %}
+```
+
+同理，显示标签本身：
+
+```
+{% raw %}写 `{{ "{% raw %}" }}` 和 `{{ "{% endraw %}" }}` 可以输出 raw 标签。{% endraw %}
+```
+
+### 方法三：HTML 实体
+
+```markdown
+&#123;&#123; page.title &#125;&#125;
+```
+
+渲染效果：&#123;&#123; page.title &#125;&#125;
+
+适合零散的一两个符号，不适合整段代码。
+
+### 注意事项
+
+1. **`raw` 不能嵌套**：`raw` 块内一旦出现字面的 `endraw` 标签就会提前结束，所以展示 `endraw` 本身时请用方法二。
+2. **行内代码同样会被解析**：`` `{{ site.title }}` `` 在 Jekyll 里不安全，必须加 `raw` 或用字符串输出。
+3. **`raw` 不影响 Markdown**：它只跳过 Liquid，块内的 Markdown 语法（反引号、`#`、`*`）照常生效。
+4. **代码块语言标注**：写 ```` ```liquid ```` 或 ```` ```markdown ```` 可以让高亮更准确。
+
+## 八、发布前检查清单
+
+- [ ] 正文没有出现 `#` 一级标题
+- [ ] 站内文章用 `post_url`，静态资源用 `relative_url`
+- [ ] 所有图片都有 `alt`
+- [ ] 代码块里的 Liquid 标签已用 `raw` 或字符串输出转义
+- [ ] 站外链接带 `target="_blank" rel="noopener noreferrer"`
+- [ ] front matter 的 `date`、`categories`、`tags` 填写完整
+
+---
+
+按这份清单写，基本不会在渲染环节翻车。祝写作顺利。
