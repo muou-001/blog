@@ -2,7 +2,7 @@
 layout: post
 title: "Minecraft模组推荐"
 date: 2026-12-21
-excerpt: "Minecraft-Java-mood-1.21.1-NeoForge"
+excerpt: "Minecraft模组推荐和简要介绍及网站链接"
 tags:
   - Minecraft
   - 游戏
@@ -10,9 +10,10 @@ tags:
 ---
 
 > 本文是一份Minecraft模组推荐 推荐部分博主感觉实用的值得收藏的模组
+
 > 本文不定时更新(^_^)
  
-## Minecraft - 1.21.1 - NeoForge 模组推荐
+## Minecraft - Java - 1.21.1 - NeoForge 模组推荐
 
 | 模组名称 | 核心功能 | 是否可配置 | 链接 | MC百科 |
 | :---: | :---: | :---: | :---: | :---: |
