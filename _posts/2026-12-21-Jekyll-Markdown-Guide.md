@@ -4,8 +4,8 @@ title: "Jekyll 博客写作指南：排版、链接、图片"
 date: 2026-12-21
 categories: [写作教程]
 tags:
-    -markdown
-    -教程
+    - markdown
+    - 教程
 ---
 
 > 本文是一份可直接复制使用的写作速查表，按 Jekyll 默认的 Kramdown + GFM 配置验证。
