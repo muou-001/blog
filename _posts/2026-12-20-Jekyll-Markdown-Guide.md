@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Jekyll 博客写作指南：排版、链接、图片与 Liquid 转义"
-date: 2024-01-15 10:00:00 +0800
+date: 2026-12-20
 categories: [写作]
 tags: [jekyll, markdown, 教程, liquid]
 ---
