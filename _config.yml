@@ -1,0 +1,15 @@
+title: MUOU · 个人博客
+description: 记录学习、项目和一些不想忘记的想法。
+lang: zh-CN
+timezone: Asia/Shanghai
+url: "https://muou-001.github.io"
+baseurl: "/blog"
+author: MUOU
+github: https://github.com/muou-001
+repo: https://github.com/muou-001/blog
+markdown: kramdown
+permalink: /posts/:title/
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

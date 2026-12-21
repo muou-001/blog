@@ -1,0 +1,150 @@
+---
+layout: default
+title: 标签归档
+permalink: /tags/
+---
+
+<style>
+  .tags-page .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .tags-page .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 92, 85, 0.18);
+    color: #0f5c55;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .tags-page .tag-pill:hover {
+    background: #0f5c55;
+    border-color: #0f5c55;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .tags-page .tag-count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  .tags-page .tag-group {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  }
+  .tags-page .tag-group h3 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    scroll-margin-top: 88px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tags-page .tag-group h3::before {
+    content: "";
+    width: 4px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: #0f5c55;
+    display: inline-block;
+  }
+  .tags-page .tag-post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tags-page .tag-post-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .tags-page .tag-post-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .tags-page .tag-post-list a {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #1f2937;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .tags-page .tag-post-list a:hover {
+    color: #0f5c55;
+  }
+  .tags-page .tag-post-date {
+    color: #6b7280;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .tags-page .tag-empty {
+    color: #6b7280;
+    background: #ffffff;
+    border: 1px dashed rgba(0, 0, 0, 0.15);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+</style>
+
+<div class="wrap section tags-page">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Tags</p>
+      <h2>标签归档</h2>
+      <div class="rule"></div>
+    </div>
+    <p>按标签整理全部文章，点击标签可快速定位。</p>
+  </div>
+
+  {% if site.tags.size > 0 %}
+  <!-- 标签索引云 -->
+  <div class="tag-cloud">
+    {% for tag in site.tags %}
+      <a class="tag-pill" href="#tag-{{ tag[0] | url_encode }}">
+        {{ tag[0] }}
+        <span class="tag-count">{{ tag[1].size }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- 按标签分组的文章列表 -->
+  {% for tag in site.tags %}
+  <div class="tag-group">
+    <h3 id="tag-{{ tag[0] | url_encode }}">{{ tag[0] }}</h3>
+    <ul class="tag-post-list">
+      {% for post in tag[1] %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="tag-post-date">{{ post.date | date: '%Y.%m.%d' }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="tag-empty">还没有文章标签，在 `_posts` 里发布带 `tags` 的文章后会自动显示。</div>
+  {% endif %}
+</div>
