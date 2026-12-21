@@ -11,8 +11,7 @@ tags:
 
 ## Minecraft - 1.21.1 - NeoForge 模组推荐
 
-《Grass Drops Everything》
-破坏草方块会掉落一个随机物品！可配置
-
-《xCraft: Drop, XP & Furnace Multiplier》
-xCraft：掉落物、经验值与熔炉速度倍率 可配置
+| 模组名称 | 核心功能 | 是否可配置 | 链接 |
+| :---: | :---: | :---: | :---: |
+| Grass Drops Everything | 破坏草方块掉落随机物品 | 是 | [modrinth 官网](https://modrinth.com/mod/grassdropseverything) |
+| xCraft: Drop, XP & Furnace Multiplier | 掉落物、经验与熔炉倍率 | 是 | [modrinth 官网](https://modrinth.com/mod/xcraft_real) |
