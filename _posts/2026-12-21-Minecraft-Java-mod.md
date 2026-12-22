@@ -20,3 +20,5 @@ tags:
 | Grass Drops Everything | 破坏草方块掉落随机物品 | √ | [modrinth 官网](https://modrinth.com/mod/grassdropseverything) | / |
 | xCraft: Drop, XP & Furnace Multiplier | 掉落物、经验与熔炉倍率 | √ | [modrinth 官网](https://modrinth.com/mod/xcraft_real) | / |
 | Particular ✨ Reforged | 3D 水花效果 | × | [modrinth 官网](https://modrinth.com/mod/particular-reforged) | [MC百科](https://www.mcmod.cn/class/19189.html) |
+| Harvest with ease | 右键收获并自动种植 | √ | [modrinth 官网](https://modrinth.com/mod/harvest-with-ease) | [MC百科](https://www.mcmod.cn/class/9157.html) |
+| Custom Item Despawn Duration | 自定义物品消失时长 | √ | [modrinth 官网](https://modrinth.com/mod/custom-item-despawn-duration) | [MC百科](https://www.mcmod.cn/class/15548.html) |
