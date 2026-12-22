@@ -15,10 +15,15 @@ tags:
  
 ## Minecraft - Java - 1.21.1 - NeoForge 模组推荐
 
-| 模组名称 | 核心功能 | 是否可配置 | 链接 | MC百科 |
-| :---: | :---: | :---: | :---: | :---: |
-| Grass Drops Everything | 破坏草方块掉落随机物品 | √ | [modrinth 官网](https://modrinth.com/mod/grassdropseverything) | / |
-| xCraft: Drop, XP & Furnace Multiplier | 掉落物、经验与熔炉倍率 | √ | [modrinth 官网](https://modrinth.com/mod/xcraft_real) | / |
-| Particular ✨ Reforged | 3D 水花效果 | × | [modrinth 官网](https://modrinth.com/mod/particular-reforged) | [MC百科](https://www.mcmod.cn/class/19189.html) |
-| Harvest with ease | 右键收获并自动种植 | √ | [modrinth 官网](https://modrinth.com/mod/harvest-with-ease) | [MC百科](https://www.mcmod.cn/class/9157.html) |
-| Custom Item Despawn Duration | 自定义物品消失时长 | √ | [modrinth 官网](https://modrinth.com/mod/custom-item-despawn-duration) | [MC百科](https://www.mcmod.cn/class/15548.html) |
+| 模组名称 | 核心功能 | 是否可配置 |
+| :---: | :---: | :---: |
+| IMBlocker | 输入法冲突修复 | × |
+| EMI | emi物品及配方过滤器 | √ |
+| Sophisticated Backpacks | 精妙背包 | √ |
+| Sensible Stackables | 物品堆叠 | √ |
+| Grass Drops Everything | 破坏草方块掉落随机物品 | √ |
+| xCraft: Drop, XP & Furnace Multiplier | 掉落物、经验与熔炉倍率 | √ |
+| Particular ✨ Reforged | 3D 水花效果 | × |
+| Harvest with ease | 右键收获并自动种植 | √ |
+| Custom Item Despawn Duration | 自定义物品消失时长 | √ |
+| Rotten Flesh To Leather | 腐肉烧制成皮革 | × |
