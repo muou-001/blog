@@ -14,6 +14,7 @@ tags:
 > *本文不定时更新(^_^)*
  
 ## *Minecraft - Java - 1.21.1 - NeoForge 模组推荐*
+
 <style>
 .mod-table table {
   border-collapse: collapse;
@@ -31,8 +32,8 @@ tags:
 
 <div class="mod-table" markdown="1">
 
-| 模组名称 | 核心功能 |
-| :---: | :--- |
+| **模组名称** | **核心功能** |
+| :---: | :---: |
 | **IMBlocker** | 修复输入法冲突 |
 | **EMI** | EMI 物品及配方过滤器 |
 | **Sophisticated Backpacks** | 精妙背包 |
