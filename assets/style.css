@@ -50,12 +50,21 @@ h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); }
 .section-heading p { max-width: 420px; margin: 0; color: var(--muted); }
 .rule { width: 68px; height: 5px; margin: 16px 0 0; border-radius: 99px; background: var(--accent); }
 .article-grid, .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.65); box-shadow: 0 8px 24px rgba(17,62,57,.05); }
+.article-grid { margin-top: 12px; align-items: stretch; }
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 8px 24px rgba(17,62,57,.05);
+}
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
 .card-meta { color: var(--accent-dark); font-size: .8rem; font-weight: 800; letter-spacing: .06em; }
 .card h3 { margin: 10px 0 8px; font-size: 1.55rem; }
 .card p { margin: 0; color: var(--muted); }
-.card-link { display: inline-block; margin-top: 18px; color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+.card-link { display: inline-block; margin-top: auto; padding-top: 18px; color: var(--accent-dark); font-weight: 700; text-decoration: none; }
 .about { display: grid; grid-template-columns: .75fr 1.25fr; gap: 40px; align-items: start; }
 .about-note { padding: 28px; border-left: 4px solid var(--mint); border-radius: 0 20px 20px 0; background: var(--paper-2); }
 .about-note p { margin: 0; color: var(--muted); }
