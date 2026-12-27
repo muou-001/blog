@@ -2,7 +2,7 @@
 layout: post
 title: "Minecraft模组推荐"
 date: 2026-12-21
-excerpt: "Minecraft模组推荐和简要介绍及网站链接"
+excerpt: "Minecraft模组推荐和简要介绍"
 tags:
   - Minecraft
   - 游戏
