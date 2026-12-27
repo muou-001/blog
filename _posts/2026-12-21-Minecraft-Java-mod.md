@@ -9,21 +9,45 @@ tags:
   - MOD分享
 ---
 
-> *本文是一份Minecraft模组推荐 推荐部分博主感觉实用的值得收藏的模组*
+> *本文整理了一份 Minecraft 模组推荐清单，收录博主认为实用、值得收藏的模组。*
 
 > *本文不定时更新(^_^)*
  
 ## *Minecraft - Java - 1.21.1 - NeoForge 模组推荐*
+<style>
+.mod-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.mod-table th,
+.mod-table td {
+  border: 1px solid #d0d7de;
+  padding: 8px 12px;
+}
+.mod-table th {
+  background-color: #f6f8fa;
+}
+</style>
 
-| 模组名称 | 核心功能 | 是否可配置 | 链接地址 |
-| :---: | :---: | :---: | :--: |
-| **IMBlocker** | 输入法冲突修复 | × | [🔗](https://modrinth.com/mod/imblocker-original) |
-| **EMI** | emi物品及配方过滤器 | √ | [🔗](https://modrinth.com/project/fRiHVvU7) |
-| **Sophisticated Backpacks** | 精妙背包 | √ | [🔗](https://modrinth.com/mod/sophisticated-backpacks) |
-| **Sensible Stackables** | 物品堆叠 | √ | [🔗](https://modrinth.com/mod/sensible-stackables) |
-| **Grass Drops Everything** | 破坏草方块掉落随机物品 | √ | [🔗](https://modrinth.com/mod/grassdropseverything) |
-| **xCraft: Drop, XP & Furnace Multiplier** | 掉落物、经验与熔炉倍率 | √ | [🔗](https://modrinth.com/mod/xcraft_real) |
-| **Particular ✨ Reforged** | 3D 水花效果 | × | [🔗](https://modrinth.com/mod/particular-reforged) |
-| **Harvest with ease** | 右键收获并自动种植 | √ | [🔗](https://modrinth.com/mod/harvest-with-ease) |
-| **Custom Item Despawn Duration** | 自定义物品消失时长 | √ | [🔗](https://modrinth.com/mod/custom-item-despawn-duration) |
-| **Rotten Flesh To Leather** | 腐肉烧制成皮革 | × | [🔗](https://modrinth.com/mod/rotten-flesh-to-leather-by-tia) |
+<div class="mod-table" markdown="1">
+
+| 模组名称 | 核心功能 |
+| :---: | :--- |
+| **IMBlocker** | 修复输入法冲突 |
+| **EMI** | EMI 物品及配方过滤器 |
+| **Sophisticated Backpacks** | 精妙背包 |
+| **Sensible Stackables** | 物品堆叠优化 |
+| **Grass Drops Everything** | 破坏草方块时掉落随机物品 |
+| **xCraft: Drop, XP & Furnace Multiplier** | 掉落物、经验与熔炉倍率调整 |
+| **Particular ✨ Reforged** | 3D 水花效果 |
+| **Harvest with ease** | 右键收获并自动种植 |
+| **Custom Item Despawn Duration** | 自定义物品消失时长 |
+| **Rotten Flesh To Leather** | 腐肉烧制成皮革 |
+| **Simply Tents** | 简易帐篷 |
+| **Glowing Emissive Ores Definitive Edition**  | 让 300 多个模组和原版中的矿石发出光芒|
+|  **Subtle Effects** | 通过粒子效果和少量声音增添了许多新的细微细节 |
+| **BN Blood Particles** | BN 血液粒子-每次受到伤害都会伴随大量出血|
+| **Blood N Particles Mod** | 为玩家和生物添加血液与伤害粒子 |
+| **Immersive Particles** | 为整个游戏增添了细小的粒子效果 |
+| **Fancy Block Particles - Renewed** | 将原版的基础 2D 粒子效果转变为炫酷的3D 动画粒子效果 |
+|  **Particle Interactions** | 为更多游戏交互添加粒子效果 |
