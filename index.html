@@ -33,3 +33,23 @@ layout: default
     {% endfor %}
   </div>
 </section>
+
+<section class="wrap section" aria-labelledby="site-info-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Site Info</p>
+      <h2 id="site-info-title">本站已运行</h2>
+      <div class="rule"></div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align: center; padding: 2rem 1.5rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.75rem;">
+      🚀 建站时间：<strong>{{ site.time | date: '2026年12月21日' }}</strong>
+      <!-- 如需自定义建站日期，可替换为固定日期，例如：2023年01月01日 -->
+    </p>
+    <p style="font-size: 1.1rem; margin-bottom: 0;">
+      ⏳ 已运行：<strong id="site-running-time">计算中...</strong>
+    </p>
+  </div>
+</section>
