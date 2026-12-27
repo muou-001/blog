@@ -34,7 +34,24 @@ layout: default
   </div>
 </section>
 
- <script>
+    <section class="wrap section" aria-labelledby="site-info-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Site Info</p>
+      <h3 id="site-info-title">本站已运行</h3>
+      <div class="rule"></div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align: center; padding: 1.5rem;">
+    <p style="font-size: 1.05rem; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.5rem;">
+      <span>🚀 建站时间：<strong>{{ site.time | date: '%Y年%m月%d日' }}</strong></span>
+      <span>⏳ 已运行：<strong id="site-running-time">计算中...</strong></span>
+    </p>
+  </div>
+</section>
+
+<script>
   (function() {
     // 建站日期：默认使用 Jekyll 构建时间 (site.time)，也可改为固定日期
     // 请根据实际情况修改下面的日期（格式：YYYY-MM-DD）
@@ -64,6 +81,3 @@ layout: default
     setInterval(updateRunningTime, 1000);
   })();
 </script>
-
-  </div>
-</section>
