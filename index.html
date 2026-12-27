@@ -43,12 +43,36 @@ layout: default
     </div>
   </div>
 
-  <div class="card" style="text-align: center; padding: 2rem 1.5rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.75rem;">
-      🚀 建站时间：<strong>{{ site.time | date: '2026年12月21日' }}</strong>
-      <!-- 如需自定义建站日期，可替换为固定日期，例如：2023年01月01日 -->
-      <style="font-size: 1.1rem; margin-bottom: 0;">
-      ⏳ 已运行：<strong id="site-running-time">计算中...</strong>
-    </p>
+ <script>
+  (function() {
+    // 建站日期：默认使用 Jekyll 构建时间 (site.time)，也可改为固定日期
+    // 请根据实际情况修改下面的日期（格式：YYYY-MM-DD）
+    var startDate = new Date("{{ site.time | date: '%Y-%m-%d' }}");
+    // 如果你希望使用固定建站日期，取消下一行注释并修改日期：
+    var startDate = new Date("2026-12-21");
+
+    function updateRunningTime() {
+      var now = new Date();
+      var diff = now - startDate;
+
+      if (diff < 0) {
+        document.getElementById('site-running-time').textContent = '建站时间未到';
+        return;
+      }
+
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      var text = days + ' 天 ' + hours + ' 小时 ' + minutes + ' 分 ' + seconds + ' 秒';
+      document.getElementById('site-running-time').textContent = text;
+    }
+
+    updateRunningTime();
+    setInterval(updateRunningTime, 1000);
+  })();
+</script>
+
   </div>
 </section>
