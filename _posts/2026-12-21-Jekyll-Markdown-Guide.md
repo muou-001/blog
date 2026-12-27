@@ -2,7 +2,7 @@
 layout: post
 title: "Jekyll 博客写作指南：排版、链接、图片"
 date: 2026-12-21
-categories: [写作教程]
+categories: "Jekyll 博客写作指南"
 tags:
     - markdown
     - 教程
