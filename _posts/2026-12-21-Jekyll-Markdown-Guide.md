@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Jekyll 博客写作指南：排版、链接、图片"
+title: "Jekyll 博客写作指南"
 date: 2026-12-21
-categories: "Jekyll 博客写作指南"
+excerpt: "Jekyll 博客写作指南：排版、链接、图片"
 tags:
     - markdown
     - 教程
