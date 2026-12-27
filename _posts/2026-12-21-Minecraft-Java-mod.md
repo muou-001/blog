@@ -55,4 +55,6 @@ tags:
 
 ---
 
-*文档最后更新时间：{{ site.time | date: "%Y-%m-%d %H:%M:%S" }}*
+<div style="text-align: right; font-size: 0.85em; color: #666; margin-top: 2em;">
+  <em>文档最后编辑时间：{{ site.time | date: "%Y-%m-%d %H:%M:%S" }}</em>
+</div>
