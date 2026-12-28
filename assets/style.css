@@ -112,8 +112,8 @@ h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); }
   border: 1px solid rgba(255,255,255,.7);
   /* 通过 8 个值定义不对称的圆角，形成有机形态 */
   border-radius: 38% 62% 52% 48% / 44% 42% 58% 56%;
-  /* 渐变背景：青蓝到薄荷绿（提取自图片） */
-  background: linear-gradient(180deg, #0d9fd6 0%, #1cc5c8 50%, #55e3b6 100%);
+  /* 渐变背景：斜向青蓝到薄荷绿，降低饱和度以适配整体色调 */
+  background: linear-gradient(135deg, #78bdd1 0%, #83cfc6 50%, #9adbc2 100%);
   box-shadow: var(--shadow);
   /* 整体轻微旋转 3 度，增加灵动感 */
   transform: rotate(3deg);
