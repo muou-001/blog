@@ -29,6 +29,10 @@
   --sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   /* 页面内容宽度：最大 1120px，或视口宽度的 88% */
   --page: min(1120px, 88vw);
+
+  /* 新增：标志配色令牌 */
+  --logo-bg: #45ccf7;
+  --logo-ink: #18242e;
 }
 
 /* 所有元素采用 border-box 盒模型，方便尺寸计算 */
@@ -104,22 +108,84 @@ h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); }
 /* 次按钮：半透明白色背景，浅边框 */
 .button.secondary { border-color: var(--line); background: rgba(255,255,255,.56); }
 
-/* Hero 右侧装饰卡片：不规则有机形状（类似叶片/鹅卵石） */
+/* ============================================================
+   Hero 右侧纯 CSS 标志卡片（替换原有机鹅卵石形状）
+   ============================================================ */
 .hero-card {
-  min-height: 320px;
+  position: relative;
+  min-height: 360px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.7);
-  /* 通过 8 个值定义不对称的圆角，形成有机形态 */
-  border-radius: 38% 62% 52% 48% / 44% 42% 58% 56%;
-  /* 渐变背景：薄荷绿到浅蓝 */
-  background: linear-gradient(135deg, #c9e5dd, #a9c3d8);
+  overflow: hidden;
+  /* 青蓝色背景底板 */
+  background: var(--logo-bg);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 24px;
   box-shadow: var(--shadow);
-  /* 整体轻微旋转 3 度，增加灵动感 */
-  transform: rotate(3deg);
+  /* 取消原来的旋转与有机不规则圆角 */
+  transform: none;
 }
 
-/* 卡片内的头像圆圈 */
+/* 纯 CSS 绘制的“A”形三角主体 */
+.logo-a {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  background: var(--logo-ink);
+  /* 裁剪出底部带内凹弧度的大三角轮廓 */
+  clip-path: polygon(
+    50% 3%,
+    96% 97%,
+    90% 94%,
+    66% 83%,
+    58% 83%,
+    50% 100%,
+    42% 83%,
+    34% 83%,
+    10% 94%,
+    4% 97%
+  );
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25));
+}
+
+/* 底部中间拱门缺口 */
+.logo-a::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 96px;
+  background: var(--logo-bg);
+  border-radius: 50% 50% 0 0 / 65% 65% 0 0;
+}
+
+/* 左侧斜向缺口线条 */
+.logo-a .notch-left {
+  position: absolute;
+  top: 64px;
+  left: 30px;
+  width: 40px;
+  height: 10px;
+  background: var(--logo-bg);
+  transform: rotate(-42deg);
+  clip-path: polygon(0 35%, 100% 0, 80% 100%, 0 65%);
+}
+
+/* 右侧斜向缺口线条 */
+.logo-a .notch-right {
+  position: absolute;
+  bottom: 56px;
+  right: 12px;
+  width: 38px;
+  height: 10px;
+  background: var(--logo-bg);
+  transform: rotate(24deg);
+  clip-path: polygon(0 0, 100% 40%, 100% 75%, 20% 100%);
+}
+
+/* 卡片内的头像圆圈（原样式保持不变） */
 .avatar {
   display: grid;
   place-items: center;
@@ -260,7 +326,9 @@ h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); }
   /* Hero 和关于区域改为单列布局 */
   .hero, .about { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
   /* 移动端 Hero 卡片降低最小高度 */
-  .hero-card { min-height: 230px; }
+  .hero-card { min-height: 260px; }
+  /* 移动端标志适当缩小 */
+  .logo-a { width: 180px; height: 180px; }
 
   /* 区块上下内边距减小 */
   .section { padding: 24px 0; }
